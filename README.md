@@ -1,4 +1,4 @@
-# ask — one-shot questions for command-line LLMs
+# ask: one-shot questions for command-line LLMs
 
 You are in the middle of something at the shell and a question comes up. `ask` puts it to whichever LLM you have installed, prints the answer, and gets out of the way. There is no session, no follow-up, and no quoting: the question is just the rest of the command line.
 
@@ -86,7 +86,7 @@ answer=$(ask --llm claude --timeout 60s -- "$question")
 
 `-l`/`--llm` names the LLM outright. It fails when the name is not configured rather than folding it into the question the way a first word does, and it stops the first word from being read as a selector at all. `ASK_LLM` does the same job from the environment, with one difference: it replaces the config's `default` rather than suppressing positional selection, so a script that wants no guessing anywhere should use the flag or `--`.
 
-`--timeout` bounds the wait. A bare number is seconds, and `90s`, `2m` and `1h` spell it out. The LLM is killed when the limit passes and `ask` exits 124. Only the LLM's own process is signalled, so one that spawns children of its own can leave them behind.
+`--timeout` bounds the wait. A bare number is seconds, and `90s`, `2m` and `1h` spell it out. The LLM is killed when the limit passes and `ask` exits 124. Only the LLM's own process is signaled, so one that spawns children of its own can leave them behind.
 
 `--no-stdin` refuses standard input, both as context for the question and as a handle for the LLM. `ask` otherwise reads stdin whenever it is not a terminal, which is right at a prompt and a hang waiting to happen in a script or a service whose inherited stdin never closes.
 
